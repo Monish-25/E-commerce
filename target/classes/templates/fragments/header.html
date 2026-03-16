@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header" class="site-header">
+    <div class="container nav-shell">
+        <a class="brand" th:href="@{/}">
+            <span class="brand-top">Sri Saravana</span>
+            <span class="brand-bottom">Marketing</span>
+        </a>
+        <nav class="nav-links">
+            <a th:href="@{/products}">Products</a>
+            <a th:if="${currentUser != null}" th:href="@{/dashboard}">Dashboard</a>
+            <a th:if="${currentUser != null}" th:href="@{/cart}">Cart (<span th:text="${cartCount}">0</span>)</a>
+            <a th:if="${currentUser != null}" th:href="@{/orders}">Orders</a>
+            <a th:if="${#authorization.expression('hasRole(''ADMIN'')')}" th:href="@{/admin/dashboard}">Admin</a>
+            <a th:if="${#authorization.expression('hasRole(''ADMIN'')')}" th:href="@{/admin/products}">Manage Products</a>
+            <a th:if="${#authorization.expression('hasRole(''ADMIN'')')}" th:href="@{/admin/dealers}">Dealers</a>
+            <a th:href="@{/register}">Register</a>
+            <a th:if="${#authorization.expression('isAuthenticated()')}" th:href="@{/logout}">Logout</a>
+            <a th:unless="${#authorization.expression('isAuthenticated()')}" th:href="@{/login}">Login</a>
+        </nav>
+    </div>
+</header>
+</body>
+</html>

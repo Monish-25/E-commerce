@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Saravana Marketing</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <p class="eyebrow">B2B and B2C Commerce</p>
+                <h1>Utensils, plastic items, and essentials for both shop owners and retail customers.</h1>
+                <p class="hero-copy">
+                    Sri Saravana Marketing lets shop owners buy at dealer price after admin approval and allows end customers
+                    to buy at MRP through the same storefront.
+                </p>
+                <div class="hero-actions">
+                    <a class="button primary" th:href="@{/products}">Browse Products</a>
+                    <a class="button secondary" th:href="@{/register}">Create Account</a>
+                </div>
+            </div>
+            <div class="hero-panel">
+                <h2>Business model</h2>
+                <ul>
+                    <li>Shop owners login with GST number, email, or phone.</li>
+                    <li>Dealer pricing is shown only after admin approval.</li>
+                    <li>Retail customers login with email or phone number.</li>
+                    <li>Products grouped by category and brand.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="container section">
+        <div class="section-heading">
+            <h2>Categories</h2>
+            <p>Organize products as utensils, plastic items, electronics, and more.</p>
+        </div>
+        <div class="chip-grid">
+            <div class="chip" th:each="category : ${categories}">
+                <span th:text="${category.name}">Utensils</span>
+                <small th:text="${category.type}">UTENSILS</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="container section">
+        <div class="section-heading">
+            <h2>Featured products</h2>
+            <p th:text="${dealerAccess ? 'Approved dealers are seeing dealer pricing now.' : 'Public users see only MRP until they are approved as dealers.'}">Pricing note</p>
+        </div>
+        <div class="product-grid">
+            <article class="product-card" th:each="product : ${products}">
+                <img th:src="${product.imageUrl}" th:alt="${product.name}">
+                <div class="product-content">
+                    <p class="product-meta" th:text="${product.brand.name + ' | ' + product.category.name}">Pigeon | Utensils</p>
+                    <h3 th:text="${product.name}">Product Name</h3>
+                    <p th:text="${product.description}">Description</p>
+                    <div class="price-row">
+                        <span th:if="${dealerAccess}">Dealer: Rs. <strong th:text="${product.dealerPrice}">0</strong></span>
+                        <span th:unless="${dealerAccess}">MRP: Rs. <strong th:text="${product.retailPrice}">0</strong></span>
+                    </div>
+                    <a class="button link" th:href="@{'/products/' + ${product.id}}">View Product</a>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>

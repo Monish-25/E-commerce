@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="container section">
+    <div class="section-heading">
+        <h1>Product catalog</h1>
+        <p>Mixed B2B and retail catalog with separate pricing for both customer types.</p>
+    </div>
+
+    <form class="filter-bar" method="get" th:action="@{/products}">
+        <input type="text" name="search" placeholder="Search products" th:value="${search}">
+        <select name="categoryId">
+            <option value="">All categories</option>
+            <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}" th:selected="${selectedCategoryId == category.id}"></option>
+        </select>
+        <select name="brandId">
+            <option value="">All brands</option>
+            <option th:each="brand : ${brands}" th:value="${brand.id}" th:text="${brand.name}" th:selected="${selectedBrandId == brand.id}"></option>
+        </select>
+        <button class="button primary" type="submit">Filter</button>
+    </form>
+
+    <div class="product-grid">
+        <article class="product-card" th:each="product : ${products}">
+            <img th:src="${product.imageUrl}" th:alt="${product.name}">
+            <div class="product-content">
+                <p class="product-meta" th:text="${product.brand.name + ' | ' + product.category.name}">Brand | Category</p>
+                <h3 th:text="${product.name}">Product</h3>
+                <p th:text="${product.description}">Description</p>
+                <div class="price-row">
+                    <span th:if="${dealerAccess}">Dealer: Rs. <strong th:text="${product.dealerPrice}">0</strong></span>
+                    <span th:unless="${dealerAccess}">MRP: Rs. <strong th:text="${product.retailPrice}">0</strong></span>
+                </div>
+                <a class="button link" th:href="@{'/products/' + ${product.id}}">See details</a>
+            </div>
+        </article>
+    </div>
+</main>
+</body>
+</html>

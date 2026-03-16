@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="container auth-shell">
+    <section class="auth-card wide">
+        <h1>Checkout</h1>
+        <p th:text="${dealerAccess ? 'Dealer order checkout' : 'Customer order checkout'}">Checkout type</p>
+
+        <div class="summary-card">
+            <strong>Total: Rs. <span th:text="${cartTotal}">0</span></strong>
+        </div>
+
+        <form th:action="@{/checkout}" th:object="${checkoutForm}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <label for="shippingName">Shipping name</label>
+            <input id="shippingName" th:field="*{shippingName}" type="text">
+            <small class="field-error" th:errors="*{shippingName}"></small>
+
+            <label for="shippingPhone">Phone number</label>
+            <input id="shippingPhone" th:field="*{shippingPhone}" type="text">
+            <small class="field-error" th:errors="*{shippingPhone}"></small>
+
+            <label for="shippingAddress">Shipping address</label>
+            <textarea id="shippingAddress" th:field="*{shippingAddress}" rows="4"></textarea>
+            <small class="field-error" th:errors="*{shippingAddress}"></small>
+
+            <button class="button primary" type="submit">Place order</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

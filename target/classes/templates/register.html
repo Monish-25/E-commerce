@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="container auth-shell">
+    <section class="auth-card wide">
+        <h1>Create account</h1>
+        <p>Choose shop owner for dealer access or customer for MRP buying.</p>
+        <form th:action="@{/register}" th:object="${registrationForm}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <div th:if="${#fields.hasGlobalErrors()}" class="alert" th:each="err : ${#fields.globalErrors()}" th:text="${err}">Error</div>
+
+            <label for="fullName">Full name</label>
+            <input id="fullName" th:field="*{fullName}" type="text">
+            <small class="field-error" th:errors="*{fullName}"></small>
+
+            <label for="email">Email</label>
+            <input id="email" th:field="*{email}" type="email">
+            <small class="field-error" th:errors="*{email}"></small>
+
+            <label for="phoneNumber">Phone number</label>
+            <input id="phoneNumber" th:field="*{phoneNumber}" type="text">
+            <small class="field-error" th:errors="*{phoneNumber}"></small>
+
+            <label for="accountType">Account type</label>
+            <select id="accountType" th:field="*{accountType}">
+                <option value="">Select account type</option>
+                <option value="CUSTOMER">End Customer</option>
+                <option value="SHOP_OWNER">Shop Owner / Dealer</option>
+            </select>
+            <small class="field-error" th:errors="*{accountType}"></small>
+
+            <label for="gstNumber">GST number</label>
+            <input id="gstNumber" th:field="*{gstNumber}" type="text" placeholder="Required for shop owner">
+
+            <label for="password">Password</label>
+            <input id="password" th:field="*{password}" type="password">
+            <small class="field-error" th:errors="*{password}"></small>
+
+            <button class="button primary" type="submit">Register</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

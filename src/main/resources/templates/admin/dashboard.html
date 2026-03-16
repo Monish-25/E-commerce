@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="container section">
+    <div class="section-heading split">
+        <div>
+            <h1>Admin dashboard</h1>
+            <p>Overview of catalog, dealers, and orders.</p>
+        </div>
+        <div class="hero-actions">
+            <a class="button secondary" th:href="@{/admin/products}">Products</a>
+            <a class="button secondary" th:href="@{/admin/orders}">Orders</a>
+            <a class="button primary" th:href="@{/admin/dealers}">Dealer approvals</a>
+        </div>
+    </div>
+
+    <div class="chip-grid dashboard-grid">
+        <div class="chip"><span>Products</span><strong th:text="${summary.products}">0</strong></div>
+        <div class="chip"><span>Users</span><strong th:text="${summary.users}">0</strong></div>
+        <div class="chip"><span>Orders</span><strong th:text="${summary.orders}">0</strong></div>
+        <div class="chip"><span>Pending dealers</span><strong th:text="${summary.pendingDealers}">0</strong></div>
+    </div>
+
+    <div class="section-heading">
+        <h2>Recent orders</h2>
+    </div>
+    <div class="stack-grid">
+        <article class="list-card" th:each="order : ${recentOrders}">
+            <div>
+                <h3 th:text="${'Order #' + order.id}">Order</h3>
+                <p th:text="${order.user.fullName + ' | ' + order.status}">Buyer</p>
+            </div>
+            <a class="button link" th:href="@{'/admin/orders/' + ${order.id} + '/invoice'}">Invoice</a>
+        </article>
+    </div>
+</main>
+</body>
+</html>

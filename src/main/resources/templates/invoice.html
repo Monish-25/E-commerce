@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="container section invoice-shell">
+    <div class="invoice-header">
+        <div>
+            <h1>Sri Saravana Marketing</h1>
+            <p>B2B and B2C order invoice</p>
+        </div>
+        <div>
+            <strong th:text="${'Invoice #' + order.id}">Invoice</strong>
+            <p th:text="${order.createdAt}">Date</p>
+        </div>
+    </div>
+
+    <div class="detail-grid single-grid">
+        <section class="detail-card">
+            <h2>Customer</h2>
+            <p th:text="${order.user.fullName}">Name</p>
+            <p th:text="${order.shippingPhone}">Phone</p>
+            <p th:text="${order.shippingAddress}">Address</p>
+            <p th:if="${order.gstNumber != null}" th:text="${'GST: ' + order.gstNumber}">GST</p>
+        </section>
+        <section class="detail-card">
+            <h2>Order Summary</h2>
+            <p th:text="${'Buyer type: ' + order.buyerType}">Buyer type</p>
+            <p th:text="${'Status: ' + order.status}">Status</p>
+            <p th:text="${'Total: Rs. ' + order.totalAmount}">Total</p>
+        </section>
+    </div>
+
+    <table class="data-table invoice-table">
+        <thead>
+        <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Unit Price</th>
+            <th>Line Total</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${order.items}">
+            <td th:text="${item.product.name}">Item</td>
+            <td th:text="${item.quantity}">1</td>
+            <td th:text="${item.unitPrice}">0</td>
+            <td th:text="${item.lineTotal}">0</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="summary-card">
+        <strong th:text="${'Grand Total: Rs. ' + order.totalAmount}">Grand total</strong>
+    </div>
+
+    <div class="hero-actions">
+        <button class="button primary" onclick="window.print()" type="button">Print invoice</button>
+        <a class="button secondary" th:href="@{/orders}">Back</a>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="container section">
+    <div class="section-heading split">
+        <div>
+            <h1>Customer dashboard</h1>
+            <p th:text="${summary.buyerType}">Buyer type</p>
+        </div>
+        <a class="button primary" th:href="@{/products}">Shop now</a>
+    </div>
+
+    <div class="chip-grid dashboard-grid">
+        <div class="chip"><span>Orders</span><strong th:text="${summary.orders}">0</strong></div>
+        <div class="chip"><span>Cart items</span><strong th:text="${summary.cartItems}">0</strong></div>
+        <div class="chip"><span>Cart value</span><strong th:text="${'Rs. ' + summary.cartTotal}">0</strong></div>
+        <div class="chip"><span>Pricing mode</span><strong th:text="${summary.dealerAccess} ? 'Dealer' : 'MRP'">MRP</strong></div>
+    </div>
+
+    <div class="section-heading">
+        <h2>Recent orders</h2>
+    </div>
+    <div class="stack-grid">
+        <article class="list-card" th:each="order : ${recentOrders}">
+            <div>
+                <h3 th:text="${'Order #' + order.id}">Order</h3>
+                <p th:text="${order.status + ' | ' + order.buyerType}">Status</p>
+            </div>
+            <a class="button link" th:href="@{'/orders/' + ${order.id}}">Open</a>
+        </article>
+    </div>
+</main>
+</body>
+</html>

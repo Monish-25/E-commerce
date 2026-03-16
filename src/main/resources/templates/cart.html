@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="container section">
+    <div class="section-heading split">
+        <div>
+            <h1>Your cart</h1>
+            <p th:text="${dealerAccess ? 'Dealer pricing applied to this cart.' : 'Retail MRP pricing applied to this cart.'}">Pricing mode</p>
+        </div>
+        <a class="button primary" th:href="@{/checkout}" th:if="${!#lists.isEmpty(cartItems)}">Checkout</a>
+    </div>
+
+    <div th:if="${message}" class="success" th:text="${message}">Updated</div>
+    <p th:if="${#lists.isEmpty(cartItems)}">Your cart is empty.</p>
+
+    <div class="stack-grid" th:if="${!#lists.isEmpty(cartItems)}">
+        <article class="list-card" th:each="item : ${cartItems}">
+            <div>
+                <h3 th:text="${item.product.name}">Product</h3>
+                <p class="product-meta" th:text="${item.product.brand.name + ' | ' + item.product.category.name}">Brand | Category</p>
+                <p th:text="${dealerAccess ? 'Dealer Price: Rs. ' + item.product.dealerPrice : 'MRP: Rs. ' + item.product.retailPrice}">Price</p>
+            </div>
+            <form class="inline-form" th:action="@{'/cart/' + ${item.id} + '/update'}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <input type="number" name="quantity" min="0" th:value="${item.quantity}">
+                <button class="button link" type="submit">Update</button>
+            </form>
+        </article>
+    </div>
+
+    <div class="summary-card" th:if="${!#lists.isEmpty(cartItems)}">
+        <strong>Total: Rs. <span th:text="${cartTotal}">0</span></strong>
+    </div>
+</main>
+</body>
+</html>

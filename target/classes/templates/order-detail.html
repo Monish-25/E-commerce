@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Detail</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="container section">
+    <div class="section-heading split">
+        <div>
+            <h1 th:text="${'Order #' + order.id}">Order</h1>
+            <p th:text="${order.buyerType + ' | ' + order.status}">Order type</p>
+        </div>
+        <a class="button secondary" th:href="@{'/orders/' + ${order.id} + '/invoice'}">Invoice</a>
+    </div>
+    <div class="stack-grid">
+        <article class="list-card" th:each="item : ${order.items}">
+            <div>
+                <h3 th:text="${item.product.name}">Item</h3>
+                <p th:text="${'Qty: ' + item.quantity}">Qty</p>
+                <p th:text="${'Price: Rs. ' + item.unitPrice}">Price</p>
+            </div>
+            <strong th:text="${'Rs. ' + item.lineTotal}">0</strong>
+        </article>
+    </div>
+    <div class="summary-card">
+        <p th:text="${'Ship to: ' + order.shippingName + ', ' + order.shippingAddress}">Address</p>
+        <strong th:text="${'Total: Rs. ' + order.totalAmount}">Total</strong>
+    </div>
+</main>
+</body>
+</html>

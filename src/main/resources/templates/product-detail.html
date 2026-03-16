@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${product.name}">Product Detail</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="container section">
+    <div class="detail-grid">
+        <img class="detail-image" th:src="${product.imageUrl}" th:alt="${product.name}">
+        <section class="detail-card">
+            <p class="product-meta" th:text="${product.brand.name + ' | ' + product.category.name}">Brand | Category</p>
+            <h1 th:text="${product.name}">Product name</h1>
+            <p th:text="${product.description}">Description</p>
+
+            <div class="price-box">
+                <div>
+                    <span class="label" th:text="${dealerAccess ? 'Dealer price' : 'MRP price'}">Price label</span>
+                    <strong th:text="${dealerAccess ? 'Rs. ' + product.dealerPrice : 'Rs. ' + product.retailPrice}">Rs. 0</strong>
+                </div>
+                <div>
+                    <span class="label">Stock</span>
+                    <strong th:text="${product.stockQuantity}">0</strong>
+                </div>
+            </div>
+
+            <p class="hint" th:if="${currentUser == null}">
+                Login and get dealer approval to see dealer price.
+            </p>
+            <p class="hint" th:if="${currentUser != null and currentUser.shopOwner and !dealerAccess}">
+                Your shop-owner account is waiting for dealer approval.
+            </p>
+
+            <form th:if="${currentUser != null}" th:action="@{/cart/add}" method="post" class="inline-form wide-form">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <input type="hidden" name="productId" th:value="${product.id}">
+                <input type="number" name="quantity" value="1" min="1">
+                <button class="button primary" type="submit">Add to cart</button>
+            </form>
+            <a th:if="${currentUser == null}" class="button primary" th:href="@{/login}">Login to buy</a>
+        </section>
+    </div>
+</main>
+</body>
+</html>

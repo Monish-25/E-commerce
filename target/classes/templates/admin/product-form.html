@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Product Form</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="container auth-shell">
+    <section class="auth-card wide">
+        <h1 th:text="${pageTitle}">Add product</h1>
+        <form th:action="${formAction}" th:object="${productForm}" method="post" enctype="multipart/form-data">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <label for="name">Product name</label>
+            <input id="name" th:field="*{name}" type="text">
+            <small class="field-error" th:errors="*{name}"></small>
+
+            <label for="description">Description</label>
+            <textarea id="description" th:field="*{description}" rows="4"></textarea>
+            <small class="field-error" th:errors="*{description}"></small>
+
+            <label for="brandId">Brand</label>
+            <select id="brandId" th:field="*{brandId}">
+                <option value="">Choose brand</option>
+                <option th:each="brand : ${brands}" th:value="${brand.id}" th:text="${brand.name}"></option>
+            </select>
+            <small class="field-error" th:errors="*{brandId}"></small>
+
+            <label for="categoryId">Category</label>
+            <select id="categoryId" th:field="*{categoryId}">
+                <option value="">Choose category</option>
+                <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+            </select>
+            <small class="field-error" th:errors="*{categoryId}"></small>
+
+            <label for="dealerPrice">Dealer price</label>
+            <input id="dealerPrice" th:field="*{dealerPrice}" type="number" min="0" step="0.01">
+            <small class="field-error" th:errors="*{dealerPrice}"></small>
+
+            <label for="retailPrice">Retail price</label>
+            <input id="retailPrice" th:field="*{retailPrice}" type="number" min="0" step="0.01">
+            <small class="field-error" th:errors="*{retailPrice}"></small>
+
+            <label for="stockQuantity">Stock quantity</label>
+            <input id="stockQuantity" th:field="*{stockQuantity}" type="number" min="0">
+            <small class="field-error" th:errors="*{stockQuantity}"></small>
+
+            <label for="imageUrl">Image URL</label>
+            <input id="imageUrl" th:field="*{imageUrl}" type="text" placeholder="Optional if you upload an image">
+
+            <label for="imageFile">Upload image</label>
+            <input id="imageFile" th:field="*{imageFile}" type="file" accept="image/*">
+
+            <button class="button primary" type="submit" th:text="${editing} ? 'Update product' : 'Save product'">Save product</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>
